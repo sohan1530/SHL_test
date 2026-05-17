@@ -4,7 +4,22 @@ import json
 from openai import OpenAI
 from dotenv import load_dotenv
 import os
+
+# Load environment variables
+load_dotenv()
+
+# OpenAI client
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+# FastAPI app
 app = FastAPI()
+
+# Home route
+@app.get("/")
+def home():
+    return {
+        "message": "SHL Assessment Recommender API is running"
+    }
 
 # Load assessments
 with open("assessments.json", "r") as f:
@@ -20,34 +35,6 @@ def health():
     return {"status": "healthy"}
 
 # Chat API
-@app.post("/chat")
-def chat(req: ChatRequest):
-
-    query = req.message.lower()
-
-    # Clarifying question
-    if "developer" in query and "senior" not in query and "junior" not in query:
-        return {
-            "answer": "Are you hiring for junior or senior developers?"
-        }
-
-    results = []
-
-    # Search matching assessments
-    for assessment in assessments:
-
-        for skill in assessment["skills"]:
-
-            if skill.lower() in query:
-                results.append(assessment)
-                break
-
-    # No results
-    if len(results) == 0:
-        return {
-            "answer": "No matching assessments found. Please provide more details."
-        }
-
 @app.post("/chat")
 def chat(req: ChatRequest):
 
@@ -107,6 +94,3 @@ def chat(req: ChatRequest):
         "answer": answer,
         "recommendations": results
     }
-load_dotenv()
-
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
