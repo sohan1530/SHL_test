@@ -1,0 +1,26 @@
+[
+    {
+      "name": "Java Developer Assessment",
+      "skills": ["Java", "Spring Boot", "Backend"],
+      "duration": 45,
+      "description": "Assessment for backend Java developers."
+    },
+    {
+      "name": "Python Developer Assessment",
+      "skills": ["Python", "API", "Backend"],
+      "duration": 40,
+      "description": "Assessment for Python developers."
+    },
+    {
+      "name": "Leadership Assessment",
+      "skills": ["Leadership", "Management"],
+      "duration": 30,
+      "description": "Measures leadership capability."
+    },
+    {
+      "name": "Cognitive Ability Test",
+      "skills": ["Problem Solving", "Reasoning"],
+      "duration": 25,
+      "description": "Measures cognitive ability."
+    }
+  ]
